@@ -22,7 +22,7 @@ const LoginPage = () => {
       localStorage.setItem("adminToken", response.data.token);
       localStorage.setItem("admin", JSON.stringify(response.data.admin));
 
-      router.replace("/dashboard/dashboard");
+      router.replace("/dashboard");
     },
 
     onError: (error) => {
