@@ -26,7 +26,7 @@ const AddPatientDialog = ({ doctorId }: AddPatientDialogProps) => {
     doctor: doctorId || "",
   });
 
-  // Get doctors for dropdown
+  // Get doctors for dropdown to..
   const { data: doctorResponse, isLoading: doctorsLoading } = useQuery({
     queryKey: ["doctors", "patient-form"],
     queryFn: () =>
