@@ -91,7 +91,7 @@ const LoginPage = () => {
         </div>
 
         {/* Right Side */}
-        <section className="flex items-center justify-center px-5 py-12 sm:px-10 lg:px-14">
+        <div className="flex items-center justify-center px-5 py-12 sm:px-10 lg:px-14">
           <div className="w-full max-w-md">
             <div className="mb-9">
               <div className="mb-6 inline-flex rounded-2xl bg-blue-50 p-3 text-blue-600">
@@ -170,7 +170,7 @@ const LoginPage = () => {
               </p>
             </div>
           </div>
-        </section>
+        </div>
       </div>
     </div>
   );
