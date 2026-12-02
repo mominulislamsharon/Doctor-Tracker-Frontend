@@ -19,6 +19,7 @@ import {
 
 import { DoctorService } from "@/services/doctor.service";
 import AddDoctorDialog from "@/components/doctors/add-doctor-dialog";
+import EditDoctorDialog from "@/components/doctors/edit-doctor-dialog";
 
 // Each doctor will have a fixed profile image
 const doctorImages: Record<string, string> = {
@@ -277,13 +278,17 @@ export default function DoctorsPage() {
                       Doctor Profile
                     </div>
 
-                    <Link
-                      href={`/doctors/${doctor._id}`}
-                      className="flex items-center gap-1 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
-                    >
-                      View Details
-                      <ArrowUpRight size={15} />
-                    </Link>
+                    <div className="flex items-center gap-3">
+                      <EditDoctorDialog doctor={doctor} />
+
+                      <Link
+                        href={`/doctors/${doctor._id}`}
+                        className="flex items-center gap-1 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
+                      >
+                        View Details
+                        <ArrowUpRight size={15} />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}

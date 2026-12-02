@@ -37,8 +37,14 @@ const getDoctorById = async (id: string) => {
   return response.data;
 };
 
+const updateDoctor = async (id: string, payload: Partial<IDoctorPayload>) => {
+  const response = await axiosInstance.patch(`/doctors/${id}`, payload);
+  return response.data;
+};
+
 export const DoctorService = {
   getAllDoctors,
   createDoctor,
   getDoctorById,
+  updateDoctor,
 };
