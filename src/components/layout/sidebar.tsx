@@ -21,17 +21,17 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const navItems = [
     {
       name: "Dashboard",
-      href: "/dashboard/dashboard",
+      href: "/dashboard",
       icon: LayoutDashboard,
     },
     {
       name: "Doctors",
-      href: "/dashboard/doctors",
+      href: "/doctors",
       icon: Stethoscope,
     },
     {
       name: "Patients",
-      href: "/dashboard/patients",
+      href: "/patients",
       icon: Users,
     },
   ];
@@ -51,7 +51,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
         }`}
       >
         <div className="flex h-20 items-center justify-between border-b border-slate-100 px-6">
-          <Link href="/dashboard/dashboard" className="flex items-center gap-3">
+          <Link href="/dashboard" className="flex items-center gap-3">
             <div className="rounded-xl bg-blue-600 p-2 text-white">
               <HeartPulse size={24} />
             </div>
