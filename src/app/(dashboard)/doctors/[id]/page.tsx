@@ -17,6 +17,7 @@ import { format } from "date-fns";
 
 import { DoctorService } from "@/services/doctor.service";
 import { PatientService } from "@/services/patient.service";
+import AddPatientDialog from "@/components/patients/add-patient-dialog";
 
 const DoctorDetailsPage = () => {
   const params = useParams();
@@ -179,6 +180,7 @@ const DoctorDetailsPage = () => {
               Patients registered under {doctor.name}.
             </p>
           </div>
+          <AddPatientDialog doctorId={doctorId} />
         </div>
 
         {patientsLoading && (

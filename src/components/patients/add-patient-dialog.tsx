@@ -8,7 +8,11 @@ import { PatientService } from "@/services/patient.service";
 import { DoctorService } from "@/services/doctor.service";
 import { IPatientPayload } from "@/types/patient";
 
-const AddPatientDialog = () => {
+interface AddPatientDialogProps {
+  doctorId?: string;
+}
+
+const AddPatientDialog = ({ doctorId }: AddPatientDialogProps) => {
   const queryClient = useQueryClient();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +23,7 @@ const AddPatientDialog = () => {
     gender: "",
     phone: "",
     condition: "",
-    doctor: "",
+    doctor: doctorId || "",
   });
 
   // Get doctors for dropdown
@@ -30,6 +34,7 @@ const AddPatientDialog = () => {
         page: 1,
         limit: 100,
       }),
+    enabled: !doctorId,
   });
 
   const doctors = doctorResponse?.data || [];
@@ -73,7 +78,10 @@ const AddPatientDialog = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    mutate(formData);
+    mutate({
+      ...formData,
+      doctor: doctorId || formData.doctor,
+    });
   };
 
   const errorMessage =
@@ -193,29 +201,32 @@ const AddPatientDialog = () => {
                 />
               </div>
 
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-700">
-                  Assign Doctor
-                </label>
-                <select
-                  name="doctor"
-                  value={formData.doctor}
-                  onChange={handleChange}
-                  required
-                  disabled={doctorsLoading}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60"
-                >
-                  <option value="">
-                    {doctorsLoading ? "Loading doctors..." : "Select doctor"}
-                  </option>
+              {!doctorId && (
+                <div>
+                  <label className="mb-1.5 block text-sm font-medium text-slate-700">
+                    Assign Doctor
+                  </label>
 
-                  {doctors.map((doctor) => (
-                    <option key={doctor._id} value={doctor._id}>
-                      {doctor.name} - {doctor.specialization}
+                  <select
+                    name="doctor"
+                    value={formData.doctor}
+                    onChange={handleChange}
+                    required
+                    disabled={doctorsLoading}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:opacity-60"
+                  >
+                    <option value="">
+                      {doctorsLoading ? "Loading doctors..." : "Select doctor"}
                     </option>
-                  ))}
-                </select>
-              </div>
+
+                    {doctors.map((doctor) => (
+                      <option key={doctor._id} value={doctor._id}>
+                        {doctor.name} - {doctor.specialization}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               {isError && (
                 <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
@@ -235,7 +246,10 @@ const AddPatientDialog = () => {
 
                 <button
                   type="submit"
-                  disabled={isPending || doctorsLoading || doctors.length === 0}
+                  disabled={
+                    isPending ||
+                    (!doctorId && (doctorsLoading || doctors.length === 0))
+                  }
                   className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isPending && <Loader2 size={16} className="animate-spin" />}
