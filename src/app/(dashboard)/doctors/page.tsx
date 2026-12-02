@@ -37,11 +37,13 @@ const doctorImages: Record<string, string> = {
     "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=400&fit=crop",
 };
 
-export default function DoctorsPage() {
+const DoctorsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedSpecialization, setSelectedSpecialization] = useState("all");
   const [page, setPage] = useState(1);
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
 
   // Wait 400ms after typing before searching
   useEffect(() => {
@@ -54,7 +56,14 @@ export default function DoctorsPage() {
 
   // Load doctors from the backend
   const { data, isLoading, isError, isFetching } = useQuery({
-    queryKey: ["doctors", page, debouncedSearch, selectedSpecialization],
+    queryKey: [
+      "doctors",
+      page,
+      debouncedSearch,
+      selectedSpecialization,
+      dateFrom,
+      dateTo,
+    ],
     queryFn: () =>
       DoctorService.getAllDoctors({
         page,
@@ -62,6 +71,8 @@ export default function DoctorsPage() {
         search: debouncedSearch,
         specialization:
           selectedSpecialization === "all" ? "" : selectedSpecialization,
+        dateFrom,
+        dateTo,
       }),
     placeholderData: (previousData) => previousData,
   });
@@ -129,7 +140,7 @@ export default function DoctorsPage() {
           </span>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row">
+        <div className="flex flex-col flex-wrap gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-end">
           {/* Search */}
           <div className="relative flex-1">
             <Search
@@ -165,6 +176,42 @@ export default function DoctorsPage() {
                 </option>
               ))}
             </select>
+          </div>
+
+          {/* Date From Filter */}
+          <div className="flex flex-col gap-1">
+            <label className="text-xs font-medium text-slate-500">
+              From Date
+            </label>
+
+            <input
+              type="date"
+              value={dateFrom}
+              max={dateTo || undefined}
+              onChange={(event) => {
+                setDateFrom(event.target.value);
+                setPage(1);
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+            />
+          </div>
+
+          {/* Date To Filter */}
+          <div className="flex flex-col gap-1">
+            <label className="text-xs font-medium text-slate-500">
+              To Date
+            </label>
+
+            <input
+              type="date"
+              value={dateTo}
+              min={dateFrom || undefined}
+              onChange={(event) => {
+                setDateTo(event.target.value);
+                setPage(1);
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+            />
           </div>
         </div>
       </div>
@@ -344,4 +391,6 @@ export default function DoctorsPage() {
       )}
     </div>
   );
-}
+};
+
+export default DoctorsPage;

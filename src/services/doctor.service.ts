@@ -1,12 +1,5 @@
 import axiosInstance from "@/lib/axios";
-import { IDoctorPayload, IDoctorResponse } from "@/types/doctor";
-
-interface IDoctorQuery {
-  page?: number;
-  limit?: number;
-  search?: string;
-  specialization?: string;
-}
+import { IDoctorPayload, IDoctorQuery, IDoctorResponse } from "@/types/doctor";
 
 const createDoctor = async (payload: IDoctorPayload) => {
   const response = await axiosInstance.post("/doctors", payload);
@@ -19,6 +12,8 @@ const getAllDoctors = async ({
   limit = 10,
   search = "",
   specialization = "",
+  dateFrom = "",
+  dateTo = "",
 }: IDoctorQuery = {}) => {
   const response = await axiosInstance.get<IDoctorResponse>("/doctors", {
     params: {
@@ -26,6 +21,8 @@ const getAllDoctors = async ({
       limit,
       ...(search && { search }),
       ...(specialization && { specialization }),
+      ...(dateFrom && { dateFrom }),
+      ...(dateTo && { dateTo }),
     },
   });
 

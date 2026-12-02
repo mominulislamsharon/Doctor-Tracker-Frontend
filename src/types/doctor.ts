@@ -28,3 +28,12 @@ export interface IDoctorPayload {
   phone: string;
   email: string;
 }
+
+export interface IDoctorQuery {
+  page?: number;
+  limit?: number;
+  search?: string;
+  specialization?: string;
+  dateFrom?: string;
+  dateTo?: string;
+}

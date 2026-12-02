@@ -33,7 +33,9 @@ const getAllPatients = async ({
 };
 
 const getPatientsByDoctor = async (doctorId: string) => {
-  const response = await axiosInstance.get(`/doctors/${doctorId}/patients`);
+  const response = await axiosInstance.get<IPatientResponse>(
+    `/doctors/${doctorId}/patients`,
+  );
 
   return response.data;
 };
