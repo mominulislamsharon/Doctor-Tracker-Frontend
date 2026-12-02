@@ -41,10 +41,15 @@ const updateDoctor = async (id: string, payload: Partial<IDoctorPayload>) => {
   const response = await axiosInstance.patch(`/doctors/${id}`, payload);
   return response.data;
 };
+const deleteDoctor = async (id: string) => {
+  const response = await axiosInstance.delete(`/doctors/${id}`);
+  return response.data;
+};
 
 export const DoctorService = {
   getAllDoctors,
   createDoctor,
   getDoctorById,
   updateDoctor,
+  deleteDoctor,
 };

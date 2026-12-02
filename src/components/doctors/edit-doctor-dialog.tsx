@@ -71,7 +71,7 @@ const EditDoctorDialog = ({ doctor }: EditDoctorDialogProps) => {
       <button
         type="button"
         onClick={handleOpen}
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-200"
       >
         <Pencil size={15} />
         Edit

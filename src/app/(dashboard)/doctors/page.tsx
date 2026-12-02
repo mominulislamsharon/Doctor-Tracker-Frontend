@@ -20,6 +20,7 @@ import {
 import { DoctorService } from "@/services/doctor.service";
 import AddDoctorDialog from "@/components/doctors/add-doctor-dialog";
 import EditDoctorDialog from "@/components/doctors/edit-doctor-dialog";
+import DeleteDoctorDialog from "@/components/doctors/delete-doctor-dialog";
 
 // Each doctor will have a fixed profile image
 const doctorImages: Record<string, string> = {
@@ -210,7 +211,7 @@ export default function DoctorsPage() {
               {doctors.map((doctor) => (
                 <div
                   key={doctor._id}
-                  className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
+                  className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
                 >
                   {/* Card Top */}
                   <div className="p-5">
@@ -232,9 +233,11 @@ export default function DoctorsPage() {
 
                       {/* Doctor Details */}
                       <div className="min-w-0 flex-1 pt-1">
-                        <h3 className="text-base font-bold text-slate-900">
-                          {doctor.name}
-                        </h3>
+                        <Link
+                          href={`/doctors/${doctor._id}`}
+                          className="after:absolute after:inset-0 after:z-0"
+                          aria-label={`View ${doctor.name} details`}
+                        />
 
                         <span className="mt-2 inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                           {doctor.specialization}
@@ -278,12 +281,14 @@ export default function DoctorsPage() {
                       Doctor Profile
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="relative z-10 flex items-center gap-2">
                       <EditDoctorDialog doctor={doctor} />
+
+                      <DeleteDoctorDialog doctor={doctor} />
 
                       <Link
                         href={`/doctors/${doctor._id}`}
-                        className="flex items-center gap-1 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 transition hover:text-blue-700"
                       >
                         View Details
                         <ArrowUpRight size={15} />
