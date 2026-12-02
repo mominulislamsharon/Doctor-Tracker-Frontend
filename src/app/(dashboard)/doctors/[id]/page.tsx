@@ -18,6 +18,7 @@ import { format } from "date-fns";
 import { DoctorService } from "@/services/doctor.service";
 import { PatientService } from "@/services/patient.service";
 import AddPatientDialog from "@/components/patients/add-patient-dialog";
+import DeletePatientDialog from "@/components/patients/delete-patient-dialog";
 
 const DoctorDetailsPage = () => {
   const params = useParams();
@@ -219,14 +220,18 @@ const DoctorDetailsPage = () => {
                       </div>
                     </div>
 
-                    <div className="sm:text-right">
-                      <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-                        {patient.condition}
-                      </span>
+                    <div className="flex flex-col gap-3 sm:items-end">
+                      <div className="sm:text-right">
+                        <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                          {patient.condition}
+                        </span>
 
-                      <p className="mt-2 text-xs text-slate-500">
-                        {format(new Date(patient.createdAt), "dd MMM yyyy")}
-                      </p>
+                        <p className="mt-2 text-xs text-slate-500">
+                          {format(new Date(patient.createdAt), "dd MMM yyyy")}
+                        </p>
+                      </div>
+
+                      <DeletePatientDialog patient={patient} />
                     </div>
                   </div>
                 ))}

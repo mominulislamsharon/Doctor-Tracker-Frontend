@@ -185,11 +185,6 @@ const PatientsPage = () => {
               Clear Date
             </button>
           )}
-
-          <button className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-50">
-            <SlidersHorizontal size={17} />
-            Filters
-          </button>
         </div>
 
         {/* Table */}
