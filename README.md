@@ -109,11 +109,11 @@ We used Axios to communicate with the backend API. We also added a request inter
 
 ### Desktop View
 
-![Dashboard Desktop](screenshots/dashboard-desktop.png)
+![Dashboard Desktop](./screenshots/desktop-veiw.png)
 
 ### Mobile View
 
-![Dashboard Mobile](screenshots/dashboard-mobile.png)
+![Dashboard Mobile](./screenshots/doctorTracker-mobile-view.png)
 
 ## Live Links
 
