@@ -7,6 +7,7 @@ import { Users, Search, SlidersHorizontal, CalendarDays } from "lucide-react";
 import { PatientService } from "@/services/patient.service";
 import AddPatientDialog from "@/components/patients/add-patient-dialog";
 import EditPatientDialog from "@/components/patients/edit-patient-dialog";
+import DeletePatientDialog from "@/components/patients/delete-patient-dialog";
 
 const PatientsPage = () => {
   const [page, setPage] = useState(1);
@@ -264,8 +265,9 @@ const PatientsPage = () => {
                     </td>
 
                     <td className="px-5 py-4 text-right">
-                      <div className="flex justify-end">
+                      <div className="flex gap-2 justify-end">
                         <EditPatientDialog patient={patient} />
+                        <DeletePatientDialog patient={patient} />
                       </div>
                     </td>
                   </tr>
