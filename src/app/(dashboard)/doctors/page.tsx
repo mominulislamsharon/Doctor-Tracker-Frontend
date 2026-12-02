@@ -278,7 +278,7 @@ export default function DoctorsPage() {
                     </div>
 
                     <Link
-                      href={`/dashboard/doctors/${doctor._id}`}
+                      href={`/doctors/${doctor._id}`}
                       className="flex items-center gap-1 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
                     >
                       View Details

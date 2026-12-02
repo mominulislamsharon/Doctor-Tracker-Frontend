@@ -32,7 +32,13 @@ const getAllDoctors = async ({
   return response.data;
 };
 
+const getDoctorById = async (id: string) => {
+  const response = await axiosInstance.get(`/doctors/${id}`);
+  return response.data;
+};
+
 export const DoctorService = {
   getAllDoctors,
-  createDoctor
+  createDoctor,
+  getDoctorById,
 };
