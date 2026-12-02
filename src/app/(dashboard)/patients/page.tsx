@@ -2,16 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Users,
-  Search,
-  Plus,
-  SlidersHorizontal,
-  CalendarDays,
-} from "lucide-react";
+import { Users, Search, SlidersHorizontal, CalendarDays } from "lucide-react";
 
 import { PatientService } from "@/services/patient.service";
 import AddPatientDialog from "@/components/patients/add-patient-dialog";
+import EditPatientDialog from "@/components/patients/edit-patient-dialog";
 
 const PatientsPage = () => {
   const [page, setPage] = useState(1);
@@ -268,8 +263,10 @@ const PatientsPage = () => {
                       {patient.doctor?.name || "Not assigned"}
                     </td>
 
-                    <td className="px-5 py-4 text-right text-sm text-slate-400">
-                      —
+                    <td className="px-5 py-4 text-right">
+                      <div className="flex justify-end">
+                        <EditPatientDialog patient={patient} />
+                      </div>
                     </td>
                   </tr>
                 ))
