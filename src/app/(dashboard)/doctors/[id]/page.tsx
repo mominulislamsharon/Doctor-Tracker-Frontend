@@ -18,7 +18,7 @@ import { format } from "date-fns";
 import { DoctorService } from "@/services/doctor.service";
 import { PatientService } from "@/services/patient.service";
 
-export default function DoctorDetailsPage() {
+const DoctorDetailsPage = () => {
   const params = useParams();
   const doctorId = params.id as string;
 
@@ -246,4 +246,6 @@ export default function DoctorDetailsPage() {
       </div>
     </div>
   );
-}
+};
+
+export default DoctorDetailsPage;
