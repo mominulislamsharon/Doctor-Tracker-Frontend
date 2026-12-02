@@ -3,6 +3,7 @@ import {
   IDashboardSummaryResponse,
   IDateStatisticsResponse,
   IDoctorStatisticsResponse,
+  IRecentPatientsResponse,
 } from "@/types/dashboard";
 
 const getSummary = async () => {
@@ -22,7 +23,21 @@ const getDoctorStatistics = async () => {
 
 const getDateStatistics = async () => {
   const response = await axiosInstance.get<IDateStatisticsResponse>(
-    "/dashboard/date-statistics"
+    "/dashboard/date-statistics",
+  );
+
+  return response.data;
+};
+
+const getRecentPatients = async () => {
+  const response = await axiosInstance.get<IRecentPatientsResponse>(
+    "/patients",
+    {
+      params: {
+        page: 1,
+        limit: 5,
+      },
+    },
   );
 
   return response.data;
@@ -31,5 +46,6 @@ const getDateStatistics = async () => {
 export const DashboardService = {
   getSummary,
   getDoctorStatistics,
-  getDateStatistics
+  getDateStatistics,
+  getRecentPatients,
 };

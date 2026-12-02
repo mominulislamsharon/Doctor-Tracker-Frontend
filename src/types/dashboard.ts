@@ -32,3 +32,27 @@ export interface IDateStatisticsResponse {
   message: string;
   data: IDateStatistic[];
 }
+
+export interface IRecentPatient {
+  _id: string;
+  name: string;
+  age: number;
+  gender: string;
+  condition: string;
+  doctor: {
+    name: string;
+  };
+  createdAt: string;
+}
+
+export interface IRecentPatientsResponse {
+  success: boolean;
+  message: string;
+  meta: {
+    page: number;
+    limit: number;
+    totalPatients: number;
+    totalPages: number;
+  };
+  data: IRecentPatient[];
+}
